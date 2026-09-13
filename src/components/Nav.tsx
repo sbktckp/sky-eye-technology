@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react"
 import type { CSSProperties } from "react"
-import logo from "@/assets/logo.jpeg"
 
 const LINKS = [
   { href: "#services", label: "Services", accent: "#45e0c4" },
@@ -30,7 +29,7 @@ export default function Nav() {
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between px-6 md:px-10 py-4">
         <a href="#top" className="flex items-center gap-3" data-cursor-hover>
-          <img src={logo} alt="Sky Eye Technology" className="h-9 w-9 object-contain invert" />
+          <img src="/logo.jpeg" alt="Sky Eye Technology" className="h-9 w-9 object-contain invert" />
           <span className="hud-text text-sm tracking-[0.25em] text-mist">
             SKY EYE <span className="gradient-text">TECHNOLOGY</span>
           </span>

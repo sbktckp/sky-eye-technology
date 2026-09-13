@@ -1,3 +1,5 @@
+"use client"
+
 import { useState } from "react"
 import { AnimatePresence } from "framer-motion"
 import LoadingScreen from "@/components/LoadingScreen"
