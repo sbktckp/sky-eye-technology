@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+/* ── Deep-navy base, warm ink text, four vivid accent hues ──
+   Text is warm ivory so it never blends into the cooler, bluer
+   drones behind it. Signal (teal) is the primary accent; coral,
+   violet and amber rotate through services, badges and highlights
+   so the page reads as colorful, not monochrome. */
+@theme {
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --color-void: #06141b;
+  --color-void-2: #0a1920;
+  --color-panel: #11212d;
+  --color-line: #253745;
+
+  --color-ink: #f5f1e6;
+  --color-mist: #8fa6b3;
+
+  --color-signal: #45e0c4;
+  --color-signal-dim: #1f8a78;
+  --color-coral: #ff7a59;
+  --color-violet: #b18cff;
+  --color-amber: #ffc65c;
+  --color-alert: #ff7a59;
+  --color-sky: #6fa3c9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  background: var(--color-void);
+  color: var(--color-ink);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+@media (pointer: coarse) {
+  html, body {
+    cursor: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+::selection {
+  background: var(--color-signal);
+  color: #06141b;
+}
+
+a {
+  color: inherit;
+}
+
+#root {
+  min-height: 100svh;
+  position: relative;
+}
+
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+/* scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-signal-dim);
+}
+
+.hud-text {
+  font-family: "Inter", system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* static (non-JIT) helper for the handful of dark-on-light inversions,
+   authored directly since Tailwind's arbitrary-hex color utilities
+   weren't reliably generating in this project's dev environment */
+.invert-on-hover:hover {
+  color: var(--color-void) !important;
+}
+
+.noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 998;
+  opacity: 0.02;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.blink { animation: blink 2.2s ease-in-out infinite; }
+
+@keyframes propeller-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes radar-sweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-18px); }
+}
+
+@keyframes drift {
+  0% { transform: translateX(-6%) translateY(0); }
+  50% { transform: translateX(6%) translateY(-3%); }
+  100% { transform: translateX(-6%) translateY(0); }
+}
+
+/* animated gradient text: a real, saturated sweep through all four
+   accent hues, not a pale tint. Used on every section's key phrase. */
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.gradient-text {
+  background-image: linear-gradient(
+    90deg,
+    #45e0c4 0%,
+    #b18cff 30%,
+    #ff7a59 60%,
+    #ffc65c 85%,
+    #45e0c4 100%
+  );
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 7s ease-in-out infinite;
+}
+
+/* gentle vertical float for badges, icons and pills */
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.float-soft { animation: float-soft 4.5s ease-in-out infinite; }
+
+/* breathing glow for primary CTA buttons */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(69, 224, 196, 0); }
+  50% { box-shadow: 0 0 28px rgba(69, 224, 196, 0.45); }
+}
+.glow-pulse { animation: glow-pulse 3.2s ease-in-out infinite; }
+
+/* underline sweep for nav-style links */
+.link-sweep {
+  position: relative;
+}
+.link-sweep::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.link-sweep:hover::after {
+  transform: scaleX(1);
+}
+
+/* per-row accent color, set via inline --accent so any element inside
+   can pick it up on hover without needing a dynamically-built Tailwind
+   class (arbitrary/compound utilities aren't reliably detected here) */
+.group:hover .accent-on-hover {
+  color: var(--accent) !important;
+}
+.self-accent-hover:hover {
+  color: var(--accent) !important;
+}
