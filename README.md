@@ -37,3 +37,8 @@ src/
   components/     hero, sections, three.js drone field, cursor, etc.
   lib/            shared utilities
 ```
+
+## Credits
+
+Built by [Smit Patil](https://smit.website). The Sky Eye Technology name and
+brand belong to the company; the code is shared to show the work.
